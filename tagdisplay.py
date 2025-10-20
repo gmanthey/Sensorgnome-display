@@ -172,7 +172,7 @@ def main(config):
     p = select.poll()
     p.register(j, j.get_events())
     
-    output = DisplayText('i2clcd', config['rows'], config['columns'], i2c_address = int(config['i2caddress']))
+    output = DisplayText('i2clcd', config['rows'], config['columns'], i2c_address = int(config['i2caddress'], 0))
 
     while True:
         _ = p.poll(1000)
