@@ -1,0 +1,15 @@
+[Unit]
+Description=Run display on sensorgnome
+Requires=sg-control.service
+After=sg-control.service
+
+[Service]
+Type=exec
+WorkingDirectory=/opt/sensorgnome/display
+ExecStart=/usr/bin/bash -e ./init-display.sh
+SyslogIdentifier=tagfinder-display
+RestartSec=20s
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
